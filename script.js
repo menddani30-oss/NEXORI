@@ -166,6 +166,12 @@ render();
  const expand=document.getElementById('qrExpand');
  const close=document.getElementById('qrZoomClose');
  const copy=document.getElementById('copyPix');
+ const usdtExpand=document.getElementById('usdtQrExpand');
+ const usdtZoom=document.getElementById('usdtQrZoom');
+ const usdtClose=document.getElementById('usdtQrZoomClose');
+ const copyUsdt=document.getElementById('copyUsdt');
+ const copyMessage=document.getElementById('copySupportMessage');
+ const refresh=document.getElementById('refreshApp');
  if(toggle&&panel){
   toggle.addEventListener('click',()=>{
    const opened=panel.classList.toggle('open');
@@ -174,6 +180,30 @@ render();
   });
  }
  if(expand&&zoom) expand.addEventListener('click',()=>zoom.showModal());
+ if(usdtExpand&&usdtZoom) usdtExpand.addEventListener('click',()=>usdtZoom.showModal());
+ if(usdtClose&&usdtZoom) usdtClose.addEventListener('click',()=>usdtZoom.close());
+ if(usdtZoom) usdtZoom.addEventListener('click',e=>{if(e.target===usdtZoom)usdtZoom.close();});
+ async function copyText(value,button,original){
+  try{
+   if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(value);
+   else{
+    const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';
+    document.body.appendChild(field);field.select();
+    const ok=document.execCommand('copy');field.remove();
+    if(!ok) throw new Error('copy');
+   }
+   button.textContent='✓ Copiado!';
+   setTimeout(()=>button.textContent=original,2200);
+  }catch(err){button.textContent='Não foi possível copiar';setTimeout(()=>button.textContent=original,2500);}
+ }
+ if(copyUsdt) copyUsdt.addEventListener('click',()=>copyText(document.getElementById('usdtAddress').textContent.trim(),copyUsdt,'📋 Copiar endereço USDT'));
+ if(copyMessage) copyMessage.addEventListener('click',()=>copyText(document.getElementById('supportMessageText').textContent.trim(),copyMessage,'📋 Copiar mensagem para o PIX'));
+ if(refresh) refresh.addEventListener('click',()=>{
+  refresh.disabled=true;refresh.textContent='⏳ Atualizando...';
+  const url=new URL(window.location.href);
+  url.searchParams.set('atualizar',Date.now().toString());
+  window.location.replace(url.toString());
+ });
  if(close&&zoom) close.addEventListener('click',()=>zoom.close());
  if(zoom) zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
  if(copy){

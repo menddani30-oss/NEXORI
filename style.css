@@ -52,3 +52,12 @@ dialog{width:min(620px,calc(100% - 24px));max-height:90vh;overflow:auto;backgrou
 .qrZoomClose{display:block;margin:10px 0 0 auto;background:#211936;color:white;padding:9px 14px;border-radius:10px}
 @media(max-width:650px){.supportGrid{grid-template-columns:1fr}.qrButton{max-width:310px;margin:auto}.supportPanel{padding:16px}}
 
+
+/* V0.14 — USDT, identificação de apoio e atualização manual */
+.supportMessage,.usdtBox{margin-top:18px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#0e111b}
+.supportMessage p,.usdtBox p{margin:8px 0 12px;color:var(--muted);overflow-wrap:anywhere}
+.usdtBox h4{font-size:18px;margin:0 0 8px}
+.usdtQrButton{max-width:300px;margin:12px auto}
+.networkWarning{padding:12px;border-radius:12px;background:#382b1d;color:#ffd99a!important;font-size:13px}
+#refreshApp{white-space:nowrap}
+@media(max-width:560px){.supportMessage,.usdtBox{padding:13px}#refreshApp{width:100%}}

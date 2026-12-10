@@ -32,3 +32,11 @@ Faça backup JSON antes de substituir a versão anterior. Os dados locais perman
 - `script.js`: funcionalidades e interações.
 - `manifest.webmanifest`: instalação PWA.
 - `icons/`: ícones do aplicativo.
+
+## V0.14 — Atualização e apoio via PIX/USDT
+- Botão manual para recarregar o NEROXI com URL renovada, ajudando a buscar a versão publicada.
+- Área de apoio ampliada com QR Code USDT expansível.
+- Endereço USDT com botão de cópia.
+- Aviso de redes aceitas: Ethereum (ERC20) e Polygon.
+- Mensagem de identificação da contribuição com botão para copiar e colar na mensagem do PIX.
+- QR Code USDT armazenado em `icons/usdt-qr.png`.
