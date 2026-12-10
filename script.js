@@ -1,4 +1,3 @@
-
 const STORE='animelist_v01_library'; // Mantém a chave V0.7 para preservar os dados existentes.
 let titles=[];
 let editingId=null, coverData='', detailId=null;
@@ -157,6 +156,32 @@ if(!localStorage.getItem(STORE)){
 }
 render();
 
+// NEROXI V0.14.4 — controles de apoio e atualização
+(()=>{
+ const byId=id=>document.getElementById(id);
+ const bindCopy=(buttonId,valueId,defaultLabel)=>{
+  const button=byId(buttonId),value=byId(valueId); if(!button||!value)return;
+  button.addEventListener('click',async()=>{
+   const text=value.textContent.trim();
+   try{
+    if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(text);
+    else{const field=document.createElement('textarea');field.value=text;field.style.position='fixed';field.style.opacity='0';document.body.appendChild(field);field.select();const ok=document.execCommand('copy');field.remove();if(!ok)throw new Error('copy');}
+    const old=button.textContent;button.textContent='✓ Copiado!';setTimeout(()=>button.textContent=defaultLabel||old,2200);
+   }catch(e){button.textContent='Não foi possível copiar';setTimeout(()=>button.textContent=defaultLabel,2200);}
+  });
+ };
+ bindCopy('copySupportMessage','supportMessageText','📋 Copiar mensagem para o PIX');
+ bindCopy('copyUsdt','usdtAddress','📋 Copiar endereço USDT');
+ const usdtExpand=byId('usdtQrExpand'),usdtZoom=byId('usdtQrZoom'),usdtClose=byId('usdtQrZoomClose');
+ if(usdtExpand&&usdtZoom)usdtExpand.addEventListener('click',()=>usdtZoom.showModal());
+ if(usdtClose&&usdtZoom)usdtClose.addEventListener('click',()=>usdtZoom.close());
+ if(usdtZoom)usdtZoom.addEventListener('click',e=>{if(e.target===usdtZoom)usdtZoom.close()});
+ const refresh=byId('refreshApp');
+ if(refresh)refresh.addEventListener('click',()=>{
+  const url=new URL(window.location.href);url.searchParams.set('refresh',Date.now().toString());
+  window.location.replace(url.toString());
+ });
+})();
 
 
 (()=>{
@@ -166,12 +191,6 @@ render();
  const expand=document.getElementById('qrExpand');
  const close=document.getElementById('qrZoomClose');
  const copy=document.getElementById('copyPix');
- const usdtExpand=document.getElementById('usdtQrExpand');
- const usdtZoom=document.getElementById('usdtQrZoom');
- const usdtClose=document.getElementById('usdtQrZoomClose');
- const copyUsdt=document.getElementById('copyUsdt');
- const copyMessage=document.getElementById('copySupportMessage');
- const refresh=document.getElementById('refreshApp');
  if(toggle&&panel){
   toggle.addEventListener('click',()=>{
    const opened=panel.classList.toggle('open');
@@ -180,30 +199,6 @@ render();
   });
  }
  if(expand&&zoom) expand.addEventListener('click',()=>zoom.showModal());
- if(usdtExpand&&usdtZoom) usdtExpand.addEventListener('click',()=>usdtZoom.showModal());
- if(usdtClose&&usdtZoom) usdtClose.addEventListener('click',()=>usdtZoom.close());
- if(usdtZoom) usdtZoom.addEventListener('click',e=>{if(e.target===usdtZoom)usdtZoom.close();});
- async function copyText(value,button,original){
-  try{
-   if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(value);
-   else{
-    const field=document.createElement('textarea');field.value=value;field.style.position='fixed';field.style.opacity='0';
-    document.body.appendChild(field);field.select();
-    const ok=document.execCommand('copy');field.remove();
-    if(!ok) throw new Error('copy');
-   }
-   button.textContent='✓ Copiado!';
-   setTimeout(()=>button.textContent=original,2200);
-  }catch(err){button.textContent='Não foi possível copiar';setTimeout(()=>button.textContent=original,2500);}
- }
- if(copyUsdt) copyUsdt.addEventListener('click',()=>copyText(document.getElementById('usdtAddress').textContent.trim(),copyUsdt,'📋 Copiar endereço USDT'));
- if(copyMessage) copyMessage.addEventListener('click',()=>copyText(document.getElementById('supportMessageText').textContent.trim(),copyMessage,'📋 Copiar mensagem para o PIX'));
- if(refresh) refresh.addEventListener('click',()=>{
-  refresh.disabled=true;refresh.textContent='⏳ Atualizando...';
-  const url=new URL(window.location.href);
-  url.searchParams.set('atualizar',Date.now().toString());
-  window.location.replace(url.toString());
- });
  if(close&&zoom) close.addEventListener('click',()=>zoom.close());
  if(zoom) zoom.addEventListener('click',e=>{if(e.target===zoom)zoom.close();});
  if(copy){
